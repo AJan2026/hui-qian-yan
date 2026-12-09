@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>繪千顏｜互動式視覺小說</title><style>
+*{box-sizing:border-box} :root{--ink:#f8eddb;--gold:#e8c28b;--muted:#b5b7bf;--panel:#151b29}body{margin:0;background:#0b101b;color:var(--ink);font-family:"Noto Serif TC","PMingLiU",serif;min-height:100dvh;display:grid;place-items:center}button{font:inherit;cursor:pointer;color:inherit;border:1px solid #c6a56c66;background:#202735;padding:11px 17px;border-radius:8px;transition:.2s}button:hover,button:focus-visible{background:#494035;border-color:var(--gold);outline:none}button:disabled{opacity:.4;cursor:not-allowed}.game{width:min(1100px,100%);padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:13px;letter-spacing:1px;color:var(--muted)}.brand{color:var(--gold);letter-spacing:5px;font-size:17px}.toolbar{display:flex;gap:7px;flex-wrap:wrap}.toolbar button{font-size:12px;padding:7px 11px}.stage{position:relative;aspect-ratio:16/8.5;min-height:290px;overflow:hidden;border:1px solid #bda27455;border-radius:14px 14px 0 0;background:#14213b}.stage svg{width:100%;height:100%;display:block;position:absolute;inset:0}.stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0c1226aa,transparent 38%),radial-gradient(ellipse at center,transparent 40%,#070c1944)}.sceneinfo{position:absolute;left:22px;top:19px;z-index:2;font-size:13px;letter-spacing:4px;text-shadow:0 2px 8px #000}.titlecard{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:3;background:#0c13254a;text-shadow:0 2px 18px #000}.titlecard h1{font-weight:400;font-size:clamp(48px,10vw,108px);letter-spacing:.28em;margin:0 0 0 .28em;color:#fff0d4}.titlecard p{letter-spacing:.35em;text-align:center;padding:0 20px;font-size:clamp(11px,2.2vw,16px)}.titlecard button{margin-top:15px;background:#201d2dcc;border-color:#d6b37c;padding:12px 40px;letter-spacing:4px}.dialog{position:relative;background:linear-gradient(130deg,#191e2c,#111722);border:1px solid #bda27455;border-top:none;border-radius:0 0 14px 14px;padding:22px 28px 24px;min-height:224px}.meta{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:var(--muted);letter-spacing:1px}.speaker{font-size:20px;color:var(--gold);letter-spacing:4px}.words{font-size:clamp(17px,2.4vw,21px);line-height:1.9;white-space:pre-line;min-height:90px;margin:13px 0 15px}.choices{display:grid;gap:9px}.choices button{text-align:left;background:#232b3a;border-color:#9b835b66;line-height:1.55}.choices button:hover{background:#4a3b37}.nextrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.hint{font-size:12px;color:#8f99a9}.next{min-width:100px;color:var(--gold)}.footer{display:flex;justify-content:space-between;gap:10px;color:#8d95a5;font-size:12px;margin-top:12px;line-height:1.6}.meter{height:3px;width:90px;background:#ffffff22;display:inline-block;vertical-align:middle;margin:0 5px}.meter i{display:block;height:100%;background:#e8bd80}.modal{position:fixed;inset:0;background:#050913bd;display:grid;place-items:center;z-index:10;padding:18px}.modal>div{background:#1a2232;border:1px solid #bda27488;border-radius:13px;padding:25px;max-width:560px;width:100%;max-height:85dvh;overflow:auto}.modal h2{font-size:23px;font-weight:400;letter-spacing:3px;color:var(--gold);margin-top:0}.modal p{line-height:1.8}.modal .close{float:right}.hidden{display:none!important}.spark{animation:twinkle 2.8s infinite alternate;transform-box:fill-box;transform-origin:center}.spark:nth-child(3n){animation-delay:-1.4s}.spark:nth-child(2n){animation-delay:-.8s}@keyframes twinkle{from{opacity:.4;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}.sway{animation:sway 5s ease-in-out infinite alternate;transform-origin:bottom center;transform-box:fill-box}@keyframes sway{to{transform:rotate(2deg)}}.fade{animation:fade .65s ease-out}@keyframes fade{from{opacity:.2}to{opacity:1}}@media(max-width:600px){.game{padding:9px}.top{align-items:flex-start}.brand{font-size:14px;letter-spacing:2px}.toolbar{justify-content:flex-end}.toolbar button{padding:6px 8px}.dialog{padding:17px;min-height:200px}.stage{aspect-ratio:4/3;min-height:0}.footer{flex-direction:column}.words{min-height:72px}.sceneinfo{left:12px;top:12px;font-size:11px}.meter{width:55px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#sound{white-space:nowrap}
+.credits{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:16px;background:#090e19f7}
+.credits-panel{width:min(100%,620px);max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(20px,5vw,38px);text-align:center;border:1px solid #bda27488;border-radius:14px;background:#151b29}
+.credits.is-finished{
+  align-items:end;justify-items:end;padding:clamp(16px,5vw,68px);
+  isolation:isolate;background:#151b29;
+}
+.credits.is-finished::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg,#090e19ad,transparent 66%);
+}
+.credits-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 37%;z-index:-2}
+.credits.is-finished .credits-panel{width:min(100%,540px);background:#151b29ed}
+@media(max-width:600px){
+  .credits.is-finished{justify-items:center}
+  .credits-cover{object-position:43% 32%}
+}
+.credits h2{margin:0;color:var(--gold);font-size:clamp(22px,5vw,32px);font-weight:500}
+.lyrics-window{height:clamp(120px,45dvh,380px);overflow:auto;line-height:2;font-size:clamp(16px,4vw,21px);scrollbar-width:thin}
+.lyrics-window p{margin:0 0 1.5em}.lyrics-window p:last-child{margin-bottom:24px}
+.credits-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.credits-thanks{line-height:1.9;font-size:17px}
+.credits a{color:var(--gold);text-underline-offset:4px}
+#modalBody summary{cursor:pointer;color:var(--gold);padding:8px 0}#modalBody dt{color:var(--gold);margin-top:14px}#modalBody dd{margin:4px 0 0;line-height:1.75}</style></head><body><main class="game"><header class="top"><div class="brand">繪千顏 <span style="font-size:10px;letter-spacing:1px"> / AJ 原作</span></div><div class="toolbar"><button id="save">存檔</button><button id="load">讀檔</button><button id="log">回顧</button><button id="gallery">結局錄</button><button id="guide">攻略</button><button id="home">首頁</button><button id="sound" aria-pressed="true">聲音：開</button></div></header><section class="stage" id="stage" aria-label="故事場景"><div id="art"></div><div class="sceneinfo" id="sceneinfo"></div><div class="titlecard" id="titlecard"><h1>繪千顏</h1><p>縱使千顏散盡，仍願尋你。</p><button id="start">開始遊戲</button><button id="resume" style="margin-top:9px;font-size:13px;padding:8px 24px">繼續旅程</button></div></section><section class="dialog" id="dialog"><div class="meta"><span class="speaker" id="speaker">序</span><span id="stats">羈絆 <span class="meter"><i style="width:0%"></i></span> 0</span></div><div class="words" id="words" aria-live="polite">一張面具，一場煙火，一段尋遍山海的記憶。</div><div class="choices" id="choices"></div><div class="nextrow" id="nextrow"><span class="hint" id="hint">選擇將影響你的旅程。</span><button class="next" id="next">繼續　›</button></div></section><footer class="footer"><span>原作及著作權 © AJ《繪千顏》</span><span id="progress">序章・共五幕與三種結局</span></footer></main><div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div><button class="close" id="close">關閉</button><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
+<audio id="theme" src="assets/theme.mp3" loop preload="none"></audio>
+<audio id="fireworks" src="assets/fireworks-v2.mp3" preload="auto"></audio>
+<section id="completion" class="credits hidden" role="dialog" aria-modal="true" aria-labelledby="completionTitle">
+<img id="completionCover" class="credits-cover hidden" src="assets/cover.webp" alt="《繪千顏》封面，煙火市集中的兩位主角" width="1024" height="1024">
+<div class="credits-panel">
+<h2 id="completionTitle" tabindex="-1">恭喜你解鎖了全部劇情</h2>
+<div id="lyricsWindow" class="lyrics-window hidden" tabindex="0" aria-label="繪千顏主題曲歌詞">
+<p>記憶中你風采翩翩<br>而我笑容連連<br>燦爛煙花熱鬧之中上演</p>
+<p>那日真情的流露<br>是你最真實的一面<br>繪製千盞面具<br>都不及你笑顏</p>
+<p>不得已的離去<br>承諾再一次相會<br>萬般星辰閃爍<br>如你光輝耀眼</p>
+<p>苦尋不到你的我<br>獨自承受孤寂的夜<br>海裡夢裡記憶裡<br>都沒有你身影</p>
+<p>那日真情的流露<br>依舊清晰如初見<br>光彩萬千的世界<br>仍不及你笑顏</p>
+<p>不得已的離去<br>承諾再一次相會<br>萬般星辰閃爍<br>如你光輝耀眼</p>
+<p>風裡 浪裡 稻穗裡<br>我尋你千百遍<br>時光流轉不停歇<br>只為與你再相見</p>
+<p>終於見你身影<br>再度出現在眼前<br>惶恐不安的心<br>此刻終於停歇</p>
+<p>停歇在你懷裡<br>不再害怕離別<br>再度團聚的瞬間<br>換一場長眠</p>
+<p>煙花散盡之後<br>我仍記得你的臉</p>
+</div>
+<div id="completionThanks" class="credits-thanks hidden">
+<p>感謝您的遊玩，希望這個小遊戲帶給你體會到尋找一個所愛之人那離去的感覺。</p>
+<p>完整個故事劇情：可至這邊觀看「<a href="https://cxc.today/@356250134480aj/work/49807/reader/318643" target="_blank" rel="noopener noreferrer">繪千顏</a>」</p>
+</div>
+<div class="credits-actions">
+<button id="pauseLyrics" class="hidden" type="button">暫停捲動</button>
+<button id="finishLyrics" class="hidden" type="button">跳至感謝詞</button>
+<button id="closeCompletion" class="hidden" type="button">返回遊戲</button>
+</div>
+</div>
+</section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id); const scenes={market:'第一幕　煙火市集',mask:'第二幕　千顏之約',void:'第三幕　滄鬱之夢',sea:'第四幕　山海尋蹤',field:'第五幕　稻浪桑影',dawn:'終章　餘生'};
+const story={
+intro:{scene:'market',who:'我',text:'市集裡人聲鼎沸。燈火沿著街道一路蜿蜒，遠處的煙花在夜空裡盛開。\n我在人群中，看見了桑餘。',next:'m1'},
+m1:{scene:'market',who:'我',text:'他留著一頭長髮，站在賣面具的攤子旁。燈影映著他的眉眼，我竟一時忘了該說什麼。',choices:[['走近他，問他在看什麼。','m2',1],['站在原地，等他先回頭。','m3',0]]},
+m2:{scene:'market',who:'桑餘',text:'「你來了。」\n他把一張面具遞到我面前，眼裡帶著笑意。',next:'m4'},
+m3:{scene:'market',who:'桑餘',text:'他似乎早就察覺我的目光，側過頭來，朝我招了招手。\n「過來看看。」',next:'m4'},
+m4:{scene:'mask',who:'我',text:'面具上描著細緻的紋樣。我接過來，指尖不經意碰到他的手，心跳陡然亂了拍子。',choices:[['坦率地告訴他，我很喜歡。','m5',1],['戴上面具，藏住泛紅的臉。','m6',1]]},
+m5:{scene:'mask',who:'桑餘',text:'「喜歡就好。」\n他的聲音很輕，卻比四周的喧鬧更清晰。',next:'m7'},
+m6:{scene:'mask',who:'桑餘',text:'他笑著看我。\n「喜歡就好。」',next:'m7'},
+m7:{scene:'market',who:'我',text:'煙花在頭頂炸開，映亮了他的臉。我又開始慌亂，眨了好幾次眼睛。\n原來王八看綠豆，真有這麼一回事。',next:'m8'},
+m8:{scene:'market',who:'桑餘',text:'「你沒看錯，我是喜歡你的。」',choices:[['「我也是。」伸手握住他。','confess',2],['紅著臉，輕輕點頭。','confess',1],['一時說不出話，只望著他。','silent',0]]},
+confess:{scene:'market',who:'我',text:'煙花將夜色染得斑斕。我想記住他的眉眼、他的聲音，還有此刻掌心的溫度。',next:'lost'},
+silent:{scene:'market',who:'我',text:'我張了張嘴，卻沒能將心意說出口。他仍朝我微笑，彷彿願意等我。',next:'lost'},
+lost:{scene:'void',who:'我',text:'忽然間，煙火的聲音遠了。燈籠、街道、人群，連同桑餘的身影，都像海市蜃樓般消散。\n我伸出手，抓住的只剩一片空茫。',next:'lost2'},
+lost2:{scene:'void',who:'我',text:'那片滄鬱的夜色吞沒了記憶。我幾乎想不起他的臉，懷中卻還留著那張面具。',choices:[['反覆描摹他的名字：桑餘。','vow',2],['抱緊面具，循著殘留的記憶尋找。','vow',1],['害怕再次失去，將面具收起。','hesitate',0]]},
+vow:{scene:'sea',who:'我',text:'我不願讓他的名字消失。若世間還有一處留著他的痕跡，我便去那裡。',next:'journey'},
+hesitate:{scene:'sea',who:'我',text:'我把面具收在行囊深處。直到海風撲面，才終於承認，我仍想見他。',next:'journey'},
+journey:{scene:'sea',who:'我',text:'我渡過海，曾向深海尋問，也曾循著山路走過陌生的村落。\n歲月走得很慢，山海卻比想像中更遠。',choices:[['繼續尋訪每一處與桑樹有關的地方。','road',2],['跟著面具帶來的熟悉感前行。','road',1],['停在海邊，向遠方道別。','endSea',0]]},
+road:{scene:'sea',who:'我',text:'我走了很久。每當疲倦得不願再前行，便取出那張面具，想起那一夜的煙花。\n直至某日，有人指給我一條通往稻田的小路。',next:'field'},
+field:{scene:'field',who:'我',text:'金色的稻浪在風中起伏。田野的盡頭，一棵古老的桑樹靜靜立著。\n我忽然停下腳步。',next:'field2'},
+field2:{scene:'field',who:'我',text:'粗大的樹根盤踞在泥土上，枝葉在夕陽下輕輕晃動。\n我認出他了。桑餘。',choices:[['把繪千顏安置在盤根之間。','endTrue',1],['靠著樹幹，將那夜未說完的話說給他聽。','endTalk',1],['帶著面具離去，讓他安靜地留在此處。','endAway',0]]},
+endTrue:{scene:'field',who:'我',text:'我蹲下身，把繪千顏輕輕安置在盤錯的樹根間。\n風吹過桑葉，也吹過金色的稻田。\n我終於找到了你。',ending:'千顏歸根',type:'原作結局',desc:'循著記憶走遍山海，最終將繪千顏留在桑餘的樹根間。'},
+endTalk:{scene:'field',who:'我',text:'我靠著樹幹，將一路上的故事慢慢說給他聽。\n待夕陽落下，我把面具安置於樹根間。\n這一次，我願意再多陪你一會兒。',ending:'千顏歸根',type:'原作結局・延伸',desc:'循著記憶走遍山海，最終將繪千顏留在桑餘的樹根間。'},
+endSea:{scene:'sea',who:'我',text:'海浪一遍又一遍地漫上岸。我坐在那裡，直到暮色吞沒天際。\n我仍記得桑餘，只是這一次，我沒有再向遠方走去。',ending:'山海未央',type:'遊戲原創分支',desc:'在海邊止步，帶著仍未褪去的記憶度過餘生。'},
+endAway:{scene:'dawn',who:'我',text:'我最後望了他一眼，把面具收入懷中。\n桑葉隨風而動，像是一場無聲的告別。\n我知道他在這裡，便已足夠。',ending:'一念長留',type:'遊戲原創分支',desc:'尋得桑餘，選擇帶走面具，將相逢藏在心底。'}
+};
+function rand(seed){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}}const r=rand(277);let stars=Array.from({length:90},()=>`<circle cx="${r()*1000}" cy="${r()*360}" r="${r()*1.5+.25}" fill="#f6e4c0" opacity="${r()*.7+.2}"/>`).join('');
+function fire(x,y,rad,col){let o='';for(let i=0;i<34;i++){let a=i*Math.PI*2/34, k=rad*(.75+.24*Math.sin(i*9)),x1=x+Math.cos(a)*k*.42,y1=y+Math.sin(a)*k*.42,x2=x+Math.cos(a)*k,y2=y+Math.sin(a)*k;o+=`<path d="M${x1},${y1} Q${(x1+x2)/2},${(y1+y2)/2-6} ${x2},${y2}" stroke="${col}" stroke-width="1.5" fill="none" opacity=".8"/><circle cx="${x2}" cy="${y2}" r="2" fill="${col}" class="spark"/>`}return o;}
+function lantern(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -24V-13" stroke="#cfa778"/><ellipse rx="22" ry="23" fill="#e47d52" opacity=".15" filter="url(#glow)"/><rect x="-10" y="-12" width="20" height="23" rx="8" fill="url(#lamp)"/><path d="M-7 -13H7 M-7 12H7 M0 12V22" stroke="#f0ba6b" stroke-width="2"/></g>`}
+function market(){let houses='';for(let i=0;i<8;i++){let x=i*145-50,y=260+Math.abs(i-3.5)*24;houses+=`<g><path d="M${x-16} ${y+14} L${x+63} ${y-34} L${x+147} ${y+14} L${x+132} ${y+18} H${x}Z" fill="#171926"/><rect x="${x+5}" y="${y+15}" width="127" height="240" fill="${i%2?'#252538':'#302634'}"/><rect x="${x+30}" y="${y+45}" width="35" height="63" fill="#99624b" opacity=".8"/><path d="M${x+47} ${y+45}v63 M${x+30} ${y+75}h35" stroke="#37262b" stroke-width="3"/>${lantern(x+100,y+35,1.1)}</g>`}return `<rect width="1000" height="560" fill="url(#night)"/>${stars}<circle cx="748" cy="78" r="35" fill="#f4dfbc" opacity=".9"/>${fire(210,105,83,'#f2be88')}${fire(463,65,65,'#f2a7b1')}${fire(870,166,61,'#c6c9ef')}${houses}<path d="M0 560 L425 355 H575 L1000 560Z" fill="#4f3c46"/><path d="M0 0 Q500 260 1000 0" fill="none" stroke="#9c7868" stroke-width="1"/>${Array.from({length:13},(_,i)=>{let x=i*83,y=130*(1-Math.pow((x-500)/500,2));return lantern(x,y+18,.9)}).join('')}`;}
+function figure(){
+  return '<image href="assets/protagonist.webp" x="254" y="210" width="252" height="350" preserveAspectRatio="xMaxYMax meet"/>'+
+    '<image href="assets/sang-yu.webp" x="501" y="104" width="303" height="456" preserveAspectRatio="xMinYMax meet"/>';
+}
+function mask(scene){
+  const inMarket = scene === 'mask';
+  const bounds = inMarket ? 'x="405" y="330" width="85" height="102"' : 'x="448" y="176" width="104" height="124"';
+  return `<image href="assets/painted-mask.webp" ${bounds}/>`;
+}
+function sea(){let lines='';for(let i=0;i<18;i++){let y=300+i*14;lines+=`<path d="M-20 ${y} Q230 ${y-12} 480 ${y} T1020 ${y}" stroke="${i%3===0?'#c0c3cb':'#668c9b'}" opacity="${.15+i*.012}" stroke-width="${1+i*.06}" fill="none"/>`}return `<rect width="1000" height="560" fill="url(#seaSky)"/>${stars}<circle cx="690" cy="134" r="48" fill="#e6d9c2" opacity=".9"/><path d="M0 285 L110 216 175 254 278 192 386 285Z" fill="#202e47"/><path d="M620 285 L771 234 832 248 925 190 1000 248V285Z" fill="#222f43"/><rect y="285" width="1000" height="275" fill="url(#water)"/>${lines}<path d="M0 560 V490 Q250 465 448 535 L580 560Z" fill="#303844"/><path d="M663 291 L718 291 780 560H600Z" fill="#f4d8b2" opacity=".11"/>`}
+function field(){let stalks='';const rr=rand(318);for(let i=0;i<400;i++){let x=rr()*1000,y=325+rr()*240,s=(y-280)/280;stalks+=`<g transform="translate(${x} ${y}) scale(${s})" opacity="${.5+rr()*.5}"><path d="M0 22 Q-6 -13 -17 -32 M0 22 Q8 2 20 -14" stroke="#9e7836" stroke-width="2" fill="none"/><path d="M-17 -32 Q-24 -28 -14 -17 M-11 -21 Q-18 -16 -8 -7 M20 -14 Q26 -8 13 0" stroke="#eed18a" stroke-width="4" fill="none" stroke-linecap="round"/></g>`}let leaves='';for(let i=0;i<115;i++){let a=rr()*6.28,rad=Math.sqrt(rr()),x=650+Math.cos(a)*205*rad,y=167+Math.sin(a)*111*rad;leaves+=`<ellipse cx="${x}" cy="${y}" rx="${20+rr()*36}" ry="${12+rr()*22}" fill="${['#687044','#85834a','#a69a52','#4e613d','#c0a45b'][i%5]}" opacity=".9"/>`}return `<rect width="1000" height="560" fill="url(#sunset)"/><circle cx="232" cy="174" r="63" fill="#ffe3a2" opacity=".87"/><path d="M0 315 Q200 220 355 290 Q520 235 720 300 Q900 230 1000 280V380H0Z" fill="#9a9362"/><rect y="316" width="1000" height="244" fill="url(#goldfield)"/><path d="M450 560 Q530 410 625 344 L667 344 Q610 470 650 560Z" fill="#c6a975" opacity=".6"/>${stalks}<g><path d="M615 438 Q637 353 626 293 Q604 236 550 179 L569 164 Q630 212 646 244 Q665 176 734 128 L750 149 Q694 201 681 265 Q720 224 782 210 L790 231 Q699 257 686 311 Q668 368 700 437 L752 466 Q703 462 662 443 Q613 467 558 470Z" fill="#54483b"/><path d="M648 420 Q666 348 650 293 M676 425 Q643 378 663 304" fill="none" stroke="#877052" stroke-width="5"/><g class="sway">${leaves}</g><path d="M620 435 Q588 449 546 454 M679 438 Q717 448 761 463 M646 441 Q623 462 605 475" stroke="#52463b" stroke-width="12" fill="none" stroke-linecap="round"/></g>`;}
+const defs=`<defs><linearGradient id="night" x2="0" y2="1"><stop stop-color="#121b39"/><stop offset="1" stop-color="#674459"/></linearGradient><linearGradient id="lamp" x2="0" y2="1"><stop stop-color="#ffdba2"/><stop offset="1" stop-color="#c95843"/></linearGradient><linearGradient id="seaSky" x2="0" y2="1"><stop stop-color="#15263f"/><stop offset="1" stop-color="#a58c9c"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#536b83"/><stop offset="1" stop-color="#182f47"/></linearGradient><linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#9c9c9a"/><stop offset=".65" stop-color="#f5c58b"/><stop offset="1" stop-color="#ffdda0"/></linearGradient><linearGradient id="goldfield" x2="0" y2="1"><stop stop-color="#c6a659"/><stop offset="1" stop-color="#9b7737"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8"/></filter></defs>`;
+function paint(scene,showFigure=false){let content=scene==='market'||scene==='mask'?market()+(showFigure?figure():'')+(scene==='mask'?mask(scene):''):scene==='sea'?sea():scene==='field'||scene==='dawn'?field():`<rect width="1000" height="560" fill="#18263d"/>${stars}<circle cx="500" cy="240" r="180" fill="#39465e" opacity=".18" filter="url(#glow)"/><g opacity=".45">${mask(scene)}</g>`;if(scene==='dawn')content+='<rect width="1000" height="560" fill="#625f8d" opacity=".18"/>'; $('art').innerHTML=`<svg class="fade" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs}${content}</svg>`;}
+let state={id:'intro',bond:0,history:[]}, playing=false, lastScene='', endings={};const storage='huiqianyan-v1';function get(key){try{return JSON.parse(localStorage.getItem(storage+key)||'null')}catch{return null}}function set(key,val){try{localStorage.setItem(storage+key,JSON.stringify(val));return true}catch{return false}}endings=get('-endings')||{};function modal(title,body){$('modalTitle').textContent=title; $('modalBody').replaceChildren(); if(typeof body==='string'){const p=document.createElement('p');p.textContent=body;$('modalBody').append(p)}else $('modalBody').append(body);$('modal').classList.remove('hidden');$('close').focus()}
+const theme = $('theme');
+const fireworks = $('fireworks');
+const themeVolume = 0.72;
+theme.volume = themeVolume;
+fireworks.addEventListener('playing', () => { theme.volume = 0.24; });
+for (const event of ['pause', 'ended', 'error']) {
+  fireworks.addEventListener(event, () => { theme.volume = themeVolume; });
+}
+let soundEnabled = get('-sound') !== false;
+const fireworksCues = new Set(['intro', 'm7', 'confess']);
+
+function playAudio(audio) {
+  audio.play().catch(() => {});
+}
+
+function syncSound() {
+  $('sound').textContent = soundEnabled ? '聲音：開' : '聲音：關';
+  $('sound').setAttribute('aria-pressed', String(soundEnabled));
+  if (soundEnabled) {
+    if (playing) playAudio(theme);
+  } else {
+    theme.pause();
+    fireworks.pause();
+  }
+}
+
+function cueFireworks() {
+  fireworks.pause();
+  if (soundEnabled && fireworksCues.has(state.id)) {
+    fireworks.currentTime = 0;
+    playAudio(fireworks);
+  }
+}
+
+$('sound').onclick = () => {
+  soundEnabled = !soundEnabled;
+  set('-sound', soundEnabled);
+  syncSound();
+  if (soundEnabled && !playing) playAudio(theme);
+};
+
+const endingNames = ['千顏歸根', '山海未央', '一念長留'];
+const allEndingsUnlocked = () => endingNames.every(name => Boolean(endings[name]));
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let creditsTimer;
+let creditsFrame;
+let creditsFocus;
+let pauseThemeAfterCredits;
+let lyricsPosition = 0;
+let previousFrame = 0;
+
+function finishLyrics() {
+  cancelAnimationFrame(creditsFrame);
+  $('lyricsWindow').classList.add('hidden');
+  $('pauseLyrics').classList.add('hidden');
+  $('finishLyrics').classList.add('hidden');
+  $('completion').classList.add('is-finished');
+  $('completionCover').classList.remove('hidden');
+  $('completionThanks').classList.remove('hidden');
+  $('closeCompletion').classList.remove('hidden');
+  $('closeCompletion').focus();
+}
+
+function scrollLyrics(time) {
+  const lyrics = $('lyricsWindow');
+  if (previousFrame) lyricsPosition += Math.min(time - previousFrame, 50) * 0.018;
+  previousFrame = time;
+  lyrics.scrollTop = lyricsPosition;
+  if (lyrics.scrollTop + lyrics.clientHeight >= lyrics.scrollHeight - 1) {
+    creditsTimer = setTimeout(finishLyrics, 6000);
+    return;
+  }
+  creditsFrame = requestAnimationFrame(scrollLyrics);
+}
+
+function openCompletion() {
+  creditsFocus = document.activeElement;
+  pauseThemeAfterCredits = theme.paused;
+  fireworks.pause();
+  if (soundEnabled) {
+    theme.currentTime = 0;
+    playAudio(theme);
+  }
+  $('modal').classList.add('hidden');
+  document.querySelector('main').inert = true;
+  $('completion').classList.remove('hidden');
+  $('completion').classList.remove('is-finished');
+  $('completionCover').classList.add('hidden');
+  $('completionThanks').classList.add('hidden');
+  $('closeCompletion').classList.add('hidden');
+  $('completionTitle').focus();
+  creditsTimer = setTimeout(() => {
+    const lyrics = $('lyricsWindow');
+    lyrics.classList.remove('hidden');
+    lyrics.scrollTop = 0;
+    lyricsPosition = 0;
+    previousFrame = 0;
+    $('pauseLyrics').textContent = '暫停捲動';
+    $('pauseLyrics').classList.toggle('hidden', reducedMotion.matches);
+    $('finishLyrics').classList.remove('hidden');
+    if (reducedMotion.matches) {
+      $('finishLyrics').textContent = '顯示感謝詞';
+    } else {
+      $('finishLyrics').textContent = '跳至感謝詞';
+      creditsFrame = requestAnimationFrame(scrollLyrics);
+    }
+  }, 2800);
+}
+
+$('pauseLyrics').onclick = () => {
+  const button = $('pauseLyrics');
+  if (button.textContent === '暫停捲動') {
+    cancelAnimationFrame(creditsFrame);
+    clearTimeout(creditsTimer);
+    button.textContent = '繼續捲動';
+  } else {
+    lyricsPosition = $('lyricsWindow').scrollTop;
+    previousFrame = 0;
+    creditsFrame = requestAnimationFrame(scrollLyrics);
+    button.textContent = '暫停捲動';
+  }
+};
+$('finishLyrics').onclick = () => {
+  clearTimeout(creditsTimer);
+  finishLyrics();
+};
+$('closeCompletion').onclick = () => {
+  $('completion').classList.add('hidden');
+  $('completionThanks').classList.add('hidden');
+  $('closeCompletion').classList.add('hidden');
+  document.querySelector('main').inert = false;
+  if (pauseThemeAfterCredits) theme.pause();
+  if (creditsFocus?.isConnected && !creditsFocus.closest('.hidden')) creditsFocus.focus();
+  else $('gallery').focus();
+};
+
+$('guide').onclick = () => {
+  const content = document.createElement('div');
+  const spoilers = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = '展開結局攻略（含劇透）';
+  spoilers.append(summary);
+
+  const tips = document.createElement('p');
+  tips.textContent = '前半段選項可自由選擇。羈絆值會隨選項變動，結局由海邊和桑樹下的選擇決定。可以在海邊出現選項時先存檔，再讀檔探索其他結局。';
+  spoilers.append(tips);
+
+  const routes = document.createElement('dl');
+  const seaChoices = story.journey.choices;
+  const fieldChoices = story.field2.choices;
+  const continueSearching = '海邊選 A「' + seaChoices[0][0] + '」或 B「' + seaChoices[1][0] + '」，抵達桑樹後';
+  const walkthrough = [
+    ['山海未央', '海邊選 C「' + seaChoices[2][0] + '」'],
+    ['千顏歸根', continueSearching + '選 A「' + fieldChoices[0][0] + '」'],
+    ['千顏歸根・延伸', continueSearching + '選 B「' + fieldChoices[1][0] + '」'],
+    ['一念長留', continueSearching + '選 C「' + fieldChoices[2][0] + '」']
+  ];
+
+  for (const [title, instructions] of walkthrough) {
+    const name = document.createElement('dt');
+    name.textContent = title;
+    const steps = document.createElement('dd');
+    steps.textContent = instructions;
+    routes.append(name, steps);
+  }
+  spoilers.append(routes);
+
+  const completion = document.createElement('p');
+  completion.textContent = '「千顏歸根」與延伸版本合計為一種結局。集滿三種結局即可解鎖通關歌詞。';
+  spoilers.append(completion);
+  content.append(spoilers);
+  modal('結局攻略', content);
+};
+
+function openTitle(){playing=false;fireworks.pause();syncSound();paint('market');lastScene='';$('titlecard').classList.remove('hidden');$('sceneinfo').textContent='';$('speaker').textContent='序';$('words').textContent='一張面具，一場煙火，一段尋遍山海的記憶。';$('choices').replaceChildren();$('nextrow').classList.add('hidden');$('stats').classList.add('hidden');$('progress').textContent='五幕故事・三種結局';$('resume').classList.toggle('hidden',!get('-auto'));}
+function move(id,points=0,label=''){if(!story[id])return;let n=story[state.id];state.history.push({who:n.who,text:n.text,choice:label});state.id=id;state.bond+=points;render();if(fireworksCues.has(id))cueFireworks();else if(!['market','mask'].includes(story[id].scene))fireworks.pause()}
+function render(){playing=true;syncSound();let n=story[state.id];$('titlecard').classList.add('hidden');$('stats').classList.remove('hidden');let fig=(n.scene==='market'&&state.id!=='intro')||n.scene==='mask';let visual=n.scene+fig;if(visual!==lastScene){paint(n.scene,fig);lastScene=visual}$('sceneinfo').textContent=scenes[n.scene];$('speaker').textContent=n.who;$('words').textContent=n.text;$('stats').innerHTML=`羈絆 <span class="meter"><i style="width:${Math.min(100,state.bond*100/9)}%"></i></span> ${state.bond}`;$('progress').textContent=scenes[n.scene];$('choices').replaceChildren();$('nextrow').classList.add('hidden');if(n.choices){n.choices.forEach(([label,id,p],i)=>{let b=document.createElement('button');b.textContent=`${String.fromCharCode(65+i)}　${label}`;b.onclick=()=>move(id,p,label);$('choices').append(b)})}else if(n.ending){const alreadyUnlocked=allEndingsUnlocked();endings[n.ending]={type:n.type,desc:n.desc};set('-endings',endings);$('progress').textContent=`結局解鎖：${n.ending}（${Object.keys(endings).length}/3）`;let e=document.createElement('div');e.style.cssText='color:#e8c28b;letter-spacing:3px;text-align:center;padding:10px';e.textContent=`完　｜　${n.ending}・${n.type}`;$('choices').append(e);let b=document.createElement('button');b.textContent='重回市集，展開另一段旅程';b.onclick=()=>begin();$('choices').append(b);if(!alreadyUnlocked&&allEndingsUnlocked())openCompletion()}else{$('nextrow').classList.remove('hidden');$('hint').textContent='點擊繼續，或按空白鍵';}$('next').disabled=!n.next;set('-auto',state)}
+function begin(){state={id:'intro',bond:0,history:[]};lastScene='';render();cueFireworks()}
+function valid(s){return s&&story[s.id]&&Number.isFinite(s.bond)&&Array.isArray(s.history)}function load(s){if(!valid(s)){modal('讀檔','尚無可用的存檔。');return}state=s;lastScene='';render();cueFireworks()}
+$('start').onclick=begin;$('resume').onclick=()=>load(get('-auto'));$('next').onclick=()=>{if(playing&&story[state.id].next)move(story[state.id].next)};$('save').onclick=()=>{if(!playing){modal('存檔','請先開始遊戲。');return}modal('存檔',set('-manual',state)?'已儲存目前的劇情進度。':'此瀏覽器未允許本機存檔。')};$('load').onclick=()=>load(get('-manual')||get('-auto'));$('home').onclick=openTitle;$('close').onclick=()=>$('modal').classList.add('hidden');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.add('hidden')};$('log').onclick=()=>{let d=document.createElement('div');let lines=playing?[...state.history,{who:story[state.id].who,text:story[state.id].text}]:[];if(!lines.length)d.textContent='尚無劇情紀錄。';lines.forEach(x=>{let p=document.createElement('p');p.textContent=x.who+'｜'+x.text+(x.choice?'\n選擇：'+x.choice:'');p.style.whiteSpace='pre-line';d.append(p)});modal('旅程回顧',d)};$('gallery').onclick=()=>{let d=document.createElement('div');endingNames.forEach(k=>{let p=document.createElement('p');p.textContent=endings[k]?`${k}｜${endings[k].type}\n${endings[k].desc}`:'未解鎖的結局';p.style.whiteSpace='pre-line';d.append(p)});if(allEndingsUnlocked()){const replay=document.createElement('button');replay.textContent='重看通關歌詞';replay.onclick=openCompletion;d.append(replay)}modal(`結局錄（${Object.keys(endings).length}/3）`,d)};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.add('hidden');if(e.code==='Space'&&$('completion').classList.contains('hidden')&&playing&&$('modal').classList.contains('hidden')&&e.target.tagName!=='BUTTON'&&story[state.id].next){e.preventDefault();move(story[state.id].next)}});openTitle();
+</script></body></html>
